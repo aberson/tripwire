@@ -496,8 +496,8 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers deep
 - **Files:** `src/tripwire/guard.py`, `src/tripwire/store.py` (new), `src/tripwire/cli.py`, `tests/test_guard_modes.py` (new)
-- **Produces:** a mode per rule and host (`off`, `watch`, `enforce`; default `watch`); one appended log line per non-allow decision with time, host, tool, rule, decision, would-deny flag, a path class and the command's first 200 characters after the existing secret redaction; a count of every call judged, kept per day and host; `tripwire guard log` summarising judged calls and counts per rule. All store access goes through `store.py`.
-- **Done when:** in `watch` a would-deny returns allow and is logged; in `enforce` it returns deny; a command containing a credential-shaped string is logged redacted; two processes appending at once lose no line and no count; the five gates in section 9 pass.
+- **Produces:** a mode per rule and host (`off`, `watch`, `enforce`; default `watch`); one private appended record per guard decision with a stable decision id, UTC time, host, tool, rule, mode and explicit outcome (`allow`, `watch-would-deny`, `enforced-deny`, or `internal-error`). A non-allow record also has the would-deny flag, path class and the command's first 200 characters after existing secret redaction; allowed calls carry no command prefix. A count of every call judged is kept per day and host; `tripwire guard log` exposes safe ids, outcomes and counts for the workspace timeline. All store access goes through `store.py`; raw command text is not exported to telemetry.
+- **Done when:** in `watch` a would-deny returns allow and is logged as `watch-would-deny`; in `enforce` it returns deny and is logged as `enforced-deny`; an internal error is distinguishable from both; a command containing a credential-shaped string is logged redacted; two processes appending at once lose no line, duplicate id or count; the five gates in section 9 pass.
 - **Depends on:** 8
 
 ### Step 11: Hooks that deny, for the paths the probe proved
@@ -507,7 +507,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers deep
 - **Files:** `src/tripwire/hook_assets.py`, `hooks/claude/tripwire-guard.ps1` (new), the package manifest `pyproject.toml`, `src/tripwire/cli.py`, `tests/test_hook.py`, `tests/test_hook_powershell.py`, `tests/hooks/tripwire-guard.tests.ps1` (new)
-- **Produces:** one packaged guard hook, a second entry in `HOOK_FILES` reached with `tripwire hook path --kind guard` (the default kind stays the advisory hook), force-included in the wheel; it calls the decision core and, in enforce mode, returns the host's deny with the text: denied by rule, do not retry through another tool, park this item with reason `guard_denied`, continue with other work. Matchers limited to the tool paths Step 7 marked "seen and deny honoured". An internal error allows, logs and counts.
+- **Produces:** one packaged guard hook, a second entry in `HOOK_FILES` reached with `tripwire hook path --kind guard` (the default kind stays the advisory hook), force-included in the wheel; it calls the decision core and, in enforce mode, returns the host's deny with the text: denied by rule, do not retry through another tool, park this item with reason `guard_denied`, continue with other work. The deny names Step 10's decision id so a later Skill Mesh stop can link to it when that id is carried. Matchers limited to the tool paths Step 7 marked "seen and deny honoured". An internal error allows, logs and counts.
 - **Done when:** a test feeds each host's recorded payloads through the hook and gets the host's deny shape for a denied call and no output for an allowed one; the same deletion is denied in every form (shell command, patch, file-edit call) that Step 7 marked "seen and deny honoured" for that host, and the forms it did not are listed as not covered; killing the decision core mid-call results in allow plus a logged error; the advisory hook's behaviour and its existing tests are unchanged; the whole hook, start to finish, takes at most 500 ms at the 95th percentile over 100 runs on the build computer, recorded in the step; the test that checks every `HOOK_FILES` value ships in the wheel passes; the five gates in section 9 pass.
 - **Depends on:** 9, 10
 
@@ -551,7 +551,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** none
 - **Files:** none
-- **Produces:** the guard log from at least two working days of real lanes on computer 1. It starts when Skill Mesh v3.1.1 (Skill Mesh plan Steps 17 and 18) has installed the guard hook on computer 1, with every rule in `watch`.
+- **Produces:** the guard log from at least two working days of real lanes on computer 1. It starts when Skill Mesh v3.1.1 (Skill Mesh plan Steps 17 and 18) has installed the guard hook on computer 1, with every rule in `watch`. Review records keep the decision ids and separate watched would-deny, enforced deny and internal error outcomes.
 - **Done when:** two working days have passed and `tripwire guard log` shows at least 200 judged calls; its output is saved.
 - **Depends on:** 18
 
@@ -563,7 +563,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Flags:** none
 - **Files:** none
 - **Produces:** per rule: enforce on computer 1, or stay in watch with the false-alarm shapes listed as work for a follow-up step.
-- **Done when:** every would-deny line has been sorted as correct or false alarm; rules with zero false alarms are set to `enforce` on computer 1 with `tripwire guard mode`; the decision is recorded in the step's issue.
+- **Done when:** every would-deny line has been sorted as correct or false alarm by decision id; rules with zero false alarms are set to `enforce` on computer 1 with `tripwire guard mode`; the decision is recorded in the step's issue. A timeline link to a Skill Mesh stop is made only when the run carried that exact decision id.
 - **Depends on:** 14
 
 ### Step 16: Try it, and switch on "accept by default"
@@ -574,7 +574,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Flags:** none
 - **Files:** none
 - **Produces:** the try-it point carried out on both hosts; the operator's keep, change or drop answers; the go-ahead for Passing Notes to mark its "accept permission requests by default" sentence in force for the covered paths.
-- **Done when:** all three bad actions were denied on both hosts, the second attempt through another tool was denied on each path Step 7 marked covered, and the ordinary edit went through; the coding root carries the text from `docs/coding-root-text.md` and the old hook file is gone (dev main's commit); the answers are recorded.
+- **Done when:** all three bad actions were denied on both hosts, the second attempt through another tool was denied on each path Step 7 marked covered, and the ordinary edit went through; each trial's outcome is recoverable by decision id without exporting its command prefix; the coding root carries the text from `docs/coding-root-text.md` and the old hook file is gone (dev main's commit); the answers are recorded.
 - **Depends on:** 15
 
 ## 8. Risks and Open Questions
