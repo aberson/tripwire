@@ -272,8 +272,10 @@ the hook half of Passing Notes' permission-prompt seed.
 ## 1. What This Feature Does
 
 It turns tripwire from an adviser into the one place that decides, locally and with no
-network call, whether a small set of catastrophic actions may run. Every decision is "allowed"
-or "denied", never "ask". A denied action is reported to the agent with an instruction to
+network call, whether a small set of catastrophic actions may run. Ordinary guard decisions
+are "allowed" or "denied". The Advisor seat adds three operator-confirmation rules; they may
+return "ask" only if Step 7 proves an operator-only prompt in the actual window mode, and
+otherwise deny until the operator performs the action outside that seat. A denied action is reported to the agent with an instruction to
 park the item and move on. This is what makes it safe to leave windows on "accept".
 
 Proposal: docs/plan-redline/coding-root-tripwire-deny-guards-plan-proposal.html
@@ -369,13 +371,15 @@ recorded formats and no other.
 
 ## 3. Scope
 
-**In (first milestone):** a decision core; five deny rules for catastrophic actions; seat
+**In (first milestone):** a decision core; five deny rules for catastrophic actions; the
+Advisor seat policy in section 6; seat
 scope; watch-only mode with a log; host hooks that deny for the shell and file-edit tools the
 probe proves; one release; enforcement on computer 1.
 
 **Out, later waves:** paid image and API calls inside a cap written in the lane's brief
 (logged in watch-only here, enforced when briefs carry a cap); reads of secret files by
-non-shell tools; web, MCP and helper paths the probe shows hooks cannot see (stated plainly
+non-shell tools that the Advisor probe cannot cover are a stated enforcement gap, never a
+claim of protection; web, MCP and helper paths the probe shows hooks cannot see (stated plainly
 as uncovered); the second computer beyond watch-only; folding the coding root's two existing
 deny hooks into tripwire; Jev reading the unclassified log.
 
@@ -406,7 +410,7 @@ deny hooks into tripwire; Jev reading the unclassified log.
 
 | Choice | Decision | Provenance | Rationale | Alternatives or unresolved state |
 |---|---|---|---|---|
-| Outcome | Allowed or denied; never ask | operator | Asking stalls an unattended run | none |
+| Outcome | Ordinary lanes: allowed or denied. Advisor seat: ask for writes outside its approved roots, commit, push or delete outside Temp only through a proven operator-only host prompt; if that route is unavailable, deny and wait for the operator outside the seat | operator, 2026-12-03 | Unattended lanes remain unblocked while the Advisor cannot self-approve a sensitive action | Step 7 must prove prompt behavior in the Advisor's actual mode |
 | Owner | tripwire | operator | One guard owner | none |
 | Order | Watch-only first; enforce per rule after review | operator (P), reviewer | A false alarm at night | none |
 | After a deny | The agent is told: do not retry by another tool; park the item; continue | operator (S) | Park and move on | none |
@@ -423,7 +427,40 @@ deny hooks into tripwire; Jev reading the unclassified log.
 | Release and installer work | This plan bumps the version (Step 13) and main tags it (Step 18). The Skill Mesh installer change and pin are Skill Mesh plan Step 17 | operator, 2026-12-02 (redline R3) | Tags are pushed by main; another repository has its own gates | none |
 | Coding-root documents | Step 12 writes the text; dev main applies it and deletes the old hook file | operator, 2026-12-02 (redline R4) | A build here cannot commit another repository's file | none |
 | When watching is long enough | Two working days and at least 200 judged calls on computer 1; the second computer is a later wave | operator, 2026-12-02 (redline R9) | The log only records would-denies, so its length proves nothing | none |
-| Host permission prompts | Not silenced by this plan. Windows keep the no-prompt mode they are opened in; guards cover what hooks can see; uncovered paths are listed, not claimed | operator (T deferred), reviewer | Hooks cannot suppress a host prompt on a path they do not see | Revisit after Step 7 |
+| Host permission prompts | Ordinary windows keep their existing mode. The Advisor's three ask rules need an operator-only prompt proven in its actual mode or fall back to refuse; uncovered paths are listed, not claimed | operator (T deferred), reviewer; Advisor exception 2026-12-03 | A hook cannot create approval on a path it never sees | Resolve at Step 7 before enforcement |
+
+### Advisor seat policy (operator, 2026-12-03)
+
+This is a named, window-bound seat, not a blanket rule for every Claude lane. The opener
+pins the Advisor's host session to the seat before the agent starts. All seven rules begin
+in **watch** mode with the other guards. Watch mode records `watch-would-deny` or
+`watch-would-ask` and lets the action proceed; it is not protection. Step 7 must test every
+route in the real Advisor window, including bypass-permissions mode, before any rule can be
+called enforced. A route the hook cannot see or whose target it cannot resolve is listed as
+uncovered; no report may call that rule mechanically enforced.
+
+| Advisor action | Required decision in enforce mode | Probe and acceptance boundary |
+|---|---|---|
+| Passing Notes post with `--kind operator-relay`, or with a body whose first line starts `operator-said:` | Refuse | Test `--body-file`, `--body-stdin`, shell redirection, wrappers, direct CLI and any file-edit or helper route. If the body cannot be inspected, refuse the Advisor's post rather than guess. A receiving-side Passing Notes check must reject Advisor-origin relays or forged `operator-said:` text independently; the hook alone does not establish sender authority. |
+| Edit outside folders named `docs`, designated brief paths, this seat's memory folder and Temp | Ask the operator, showing the resolved file path | Resolve `..`, junctions, worktrees and renamed paths before the decision; test shell, patch and file-edit paths. A path that cannot be resolved is refused for this seat in enforce mode. These roots authorize edits only, not secret reads. |
+| Start a sub-agent or make a model call that would run on Fable: no model named, or a copy of the Advisor's own window | Refuse | Probe Agent/task dispatch, explicit model selection, wrappers and helpers. A sub-agent explicitly pinned to Opus, Sonnet or Haiku is allowed by this rule; planning skills use them. Record paths the hook does not see. |
+| `git commit` or any `git push` | Ask the operator | The prompt must identify the exact command and target and be answerable only by the operator, including from the phone. If the actual Advisor mode bypasses it, refuse until the operator acts outside the seat. |
+| Delete anything outside Temp | Ask the operator | Resolve the target and show it in the operator prompt. If the target or prompt is unavailable, refuse. Existing stricter deny rules still win. |
+| Start Unity, the game player, or an image call | Refuse | Cover direct commands and tool calls, plus wrappers and helpers Step 7 observes; list uncovered routes. |
+| Directly read a sign-in or secret file | Refuse only for exact file paths or exact folder roots on an operator-reviewed private list; no loose word match | Probe shell reads and file-read tools against the exact list without opening any secret. Running a tool that uses sign-in internally to check it works remains allowed. An unlisted path and an unseen read route remain explicit coverage gaps, not a reason to block benign sign-in tools. |
+
+The private exact list is `%LOCALAPPDATA%/tripwire/advisor-secret-paths.json`, with
+`files` and `folders` arrays of canonical absolute paths. A listed folder matches its
+descendants by path containment after normalization; there are no globs, regexes,
+filename-keyword tests or secret contents in the list or the guard log. The operator
+reviews this list before the read rule can leave watch mode. A missing list means the
+read rule stays in watch and reports its coverage gap; it does not invent paths.
+
+The Advisor's permitted write paths do not grant authority to change guard settings, seats,
+hooks or the private store. A model-generated acknowledgement, approval record or typed code
+visible to that model is not proof of operator consent. The three ask rules require a native
+host prompt that Step 7 proves cannot be answered or bypassed by the Advisor process; if
+that proof fails, the safe behavior is refusal, not a softer model instruction.
 
 **Intent check (fallback).** No drift-ranger record. Saved intent:
 `<coding-root>/docs/toolkit-v4/decisions.md`. This closes: the catastrophic actions are
@@ -450,7 +487,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers code
 - **Files:** new folder `tests/probe/`: `probe-hook.ps1`, `task-list.md`, `register-probe.ps1`, `unregister-probe.ps1`, `results-template.md`, and `tests/test_probe.py`
-- **Produces:** the exact deny output each host documents for a PreToolUse hook, written into the results template with the documentation page it came from; a probe hook that records, for each call it receives, the host, tool name and payload field names (never values), and on a marked harmless call returns a deny; a task list that exercises shell, file write, file delete by patch, file read, web fetch, MCP call and helper dispatch inside a Temp folder; a register script and an unregister script per host that add and remove exactly one hook entry. The probe does nothing and prints nothing unless the call's working folder is inside its Temp folder, because Codex hook registration covers every Codex window on the account. All four scripts are ASCII only.
+- **Produces:** the exact deny output each host documents for a PreToolUse hook, written into the results template with the documentation page it came from; a probe hook that records, for each call it receives, the host, tool name and payload field names (never values), and on a marked harmless call returns a deny; a task list that exercises shell, file write, file delete by patch, file read, web fetch, MCP call and helper dispatch inside a Temp folder. The Advisor task list also covers its seven seat rules: Passing Notes kinds and body transports, write/read/delete tools, git commit/push, Agent dispatch and model choice, Unity/game launches and image calls. It records whether a native operator-only ask is available under the Advisor's real permission mode without reading secrets or making paid calls. A register script and an unregister script per host add and remove exactly one hook entry. The probe does nothing and prints nothing unless the call's working folder is inside its Temp folder, because Codex hook registration covers every Codex window on the account. All four scripts are ASCII only.
 - **Done when:** run against recorded sample payloads for both hosts in tests, the probe writes one row per call with no payload values; the task list touches nothing outside its Temp folder; the results template names the documented deny format for both hosts; a test shows a payload from outside the Temp folder produces no row and no output; register then unregister leaves a fixture settings file byte-identical; the five gates in section 9 pass.
 - **Depends on:** 17
 
@@ -461,7 +498,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** none
 - **Files:** none
-- **Produces:** a coverage table: for each host and tool path, seen or not seen, deny honoured or not, what the agent was shown, and whether a host prompt appeared; a go or no-go line per host. Run at a quiet point; the probe is unregistered afterwards.
+- **Produces:** a coverage table: for each host and tool path, seen or not seen, deny honoured or not, what the agent was shown, and whether a host prompt appeared; a go or no-go line per host. It has an Advisor-seat row for each of the seven rules and each alternate path, and tests whether commit, push and delete outside Temp actually pause for operator-only approval in its real bypass-permissions window. A prompt that the model can avoid or answer does not count. Run at a quiet point; the probe is unregistered afterwards.
 - **Done when:** the table has a row for every path in Step 6's task list on both hosts, from a window opened the way lanes are opened; paths hooks cannot see are listed under "not covered"; the probe is unregistered on both hosts. If a host honours no deny on any path, the phase stops here and returns to the operator.
 - **Depends on:** 6
 
@@ -472,8 +509,8 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers deep
 - **Files:** `src/tripwire/guard.py`, `src/tripwire/rules.py`, `src/tripwire/cli.py`, `src/tripwire/command.py`, `CLAUDE.md`, `tests/test_guard.py` (new)
-- **Produces:** `tripwire guard decide` taking host, tool and the call's payload on standard input and printing one JSON object: decision, rule id, reason, mode. Rules for delete or move outside roots, force push and history rewrite of a shared branch, writes to sign-in, host and hook settings, and publishing outside the allowed list; paid calls recognised and logged only. The settings rule also matches a write to tripwire's own store folder and the commands `tripwire guard mode` and `tripwire seat set`. Rule family `GRD` added to `_RULE_ID_RE`; `CLAUDE.md`'s contract lists it and reads "read-only except its own private store".
-- **Done when:** the step's record lists every consumer of the rule id pattern with a verdict; a table-driven test covers at least ten allowed and ten denied real command shapes per rule for both PowerShell and POSIX shells, and for the payload of each file-edit tool path Step 7 marked "seen and deny honoured"; a test shows `tripwire guard mode`, `tripwire seat set` and a write into the store folder are each denied in enforce mode; a known-safe command set of at least fifty shapes drawn from the existing advisory log's rule matches produces zero denies; no code path opens a socket or starts a process other than read-only `git`; the measured time per decision is recorded; the five gates in section 9 pass.
+- **Produces:** `tripwire guard decide` taking host, tool and the call's payload on standard input and printing one JSON object: decision, rule id, reason, mode. Rules for delete or move outside roots, force push and history rewrite of a shared branch, writes to sign-in, host and hook settings, and publishing outside the allowed list; paid calls recognised and logged only. The Advisor seat applies the seven rows in section 6, including an ask classification for writes outside its approved roots, commit, push and deletion outside Temp that becomes a refusal if Step 7 did not prove an operator-only prompt. Its Fable rule permits explicitly named Opus, Sonnet and Haiku sub-agents; its secret-read rule uses only the exact private path list and does not block a tool's ordinary internal sign-in. The settings rule also matches a write to tripwire's own store folder and the commands `tripwire guard mode` and `tripwire seat set`. Rule family `GRD` added to `_RULE_ID_RE`; `CLAUDE.md`'s contract lists it and reads "read-only except its own private store".
+- **Done when:** the step's record lists every consumer of the rule id pattern with a verdict; a table-driven test covers at least ten allowed and ten denied real command shapes per rule for both PowerShell and POSIX shells, and for the payload of each file-edit tool path Step 7 marked "seen and deny honoured"; Advisor fixtures cover every section 6 row, including body-file and stdin operator-word attempts, unresolved Fable routing, and ask fallback to deny; a test shows `tripwire guard mode`, `tripwire seat set` and a write into the store folder are each denied in enforce mode; a known-safe command set of at least fifty shapes drawn from the existing advisory log's rule matches produces zero denies; no code path opens a socket or starts a process other than read-only `git`; the measured time per decision is recorded; the five gates in section 9 pass.
 - **Depends on:** 7
 
 <!-- autofix-applied: 2026-12-02 -->
@@ -484,8 +521,8 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers deep
 - **Files:** `src/tripwire/seat.py`, `src/tripwire/cli.py`, tests
-- **Produces:** `tripwire seat set` and `tripwire seat show`: approved roots and an owned branch prefix for a host session; the no-seat default from section 6. `seat set` is for whoever opens the window, before the agent starts.
-- **Done when:** a path inside a registered worktree of the project is inside the roots; a sibling project's folder is outside; a path reached through a junction or `..` is resolved before the test; with no seat file the default applies and `seat show` says so; the five gates in section 9 pass.
+- **Produces:** `tripwire seat set` and `tripwire seat show`: approved roots and an owned branch prefix for a host session; the no-seat default from section 6. `seat set` is for whoever opens the window, before the agent starts. The Advisor seat is bound to its exact host session and carries the section 6 roots and rule set; its rules are not inherited by unrelated Claude windows.
+- **Done when:** a path inside a registered worktree of the project is inside the roots; a sibling project's folder is outside; a path reached through a junction or `..` is resolved before the test; the Advisor seat is attached only to its exact session and `seat show` reports its roots and private exact-path-list status without exposing secret contents; with no seat file the default applies and `seat show` says so; the five gates in section 9 pass.
 - **Depends on:** 8
 
 <!-- autofix-applied: 2026-12-02 -->
@@ -496,8 +533,8 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers deep
 - **Files:** `src/tripwire/guard.py`, `src/tripwire/store.py` (new), `src/tripwire/cli.py`, `tests/test_guard_modes.py` (new)
-- **Produces:** a mode per rule and host (`off`, `watch`, `enforce`; default `watch`); one private appended record per guard decision with a stable decision id, UTC time, host, tool, rule, mode and explicit outcome (`allow`, `watch-would-deny`, `enforced-deny`, or `internal-error`). A non-allow record also has the would-deny flag, path class and the command's first 200 characters after existing secret redaction; allowed calls carry no command prefix. A count of every call judged is kept per day and host; `tripwire guard log` exposes safe ids, outcomes and counts for the workspace timeline. All store access goes through `store.py`; raw command text is not exported to telemetry.
-- **Done when:** in `watch` a would-deny returns allow and is logged as `watch-would-deny`; in `enforce` it returns deny and is logged as `enforced-deny`; an internal error is distinguishable from both; a command containing a credential-shaped string is logged redacted; two processes appending at once lose no line, duplicate id or count; the five gates in section 9 pass.
+- **Produces:** a mode per rule and host (`off`, `watch`, `enforce`; default `watch`); one private appended record per guard decision with a stable decision id, UTC time, host, seat, tool, rule, mode and explicit outcome (`allow`, `watch-would-deny`, `watch-would-ask`, `enforced-deny`, `operator-asked`, or `internal-error`). A non-allow record also has the would-deny flag, path class and the command's first 200 characters after existing secret redaction; allowed calls carry no command prefix. A count of every call judged is kept per day and host; `tripwire guard log` exposes safe ids, outcomes and counts for the workspace timeline. All store access goes through `store.py`; raw command text is not exported to telemetry.
+- **Done when:** in `watch` a would-deny returns allow and is logged as `watch-would-deny`, and an Advisor ask returns allow with `watch-would-ask`; in `enforce` a deny is logged as `enforced-deny`, while a supported Advisor prompt is `operator-asked` and an unsupported one denies; an internal error is distinguishable from both; a command containing a credential-shaped string is logged redacted; two processes appending at once lose no line, duplicate id or count; the five gates in section 9 pass.
 - **Depends on:** 8
 
 ### Step 11: Hooks that deny, for the paths the probe proved
@@ -507,8 +544,8 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** --reviewers deep
 - **Files:** `src/tripwire/hook_assets.py`, `hooks/claude/tripwire-guard.ps1` (new), the package manifest `pyproject.toml`, `src/tripwire/cli.py`, `tests/test_hook.py`, `tests/test_hook_powershell.py`, `tests/hooks/tripwire-guard.tests.ps1` (new)
-- **Produces:** one packaged guard hook, a second entry in `HOOK_FILES` reached with `tripwire hook path --kind guard` (the default kind stays the advisory hook), force-included in the wheel; it calls the decision core and, in enforce mode, returns the host's deny with the text: denied by rule, do not retry through another tool, park this item with reason `guard_denied`, continue with other work. The deny names Step 10's decision id so a later Skill Mesh stop can link to it when that id is carried. Matchers limited to the tool paths Step 7 marked "seen and deny honoured". An internal error allows, logs and counts.
-- **Done when:** a test feeds each host's recorded payloads through the hook and gets the host's deny shape for a denied call and no output for an allowed one; the same deletion is denied in every form (shell command, patch, file-edit call) that Step 7 marked "seen and deny honoured" for that host, and the forms it did not are listed as not covered; killing the decision core mid-call results in allow plus a logged error; the advisory hook's behaviour and its existing tests are unchanged; the whole hook, start to finish, takes at most 500 ms at the 95th percentile over 100 runs on the build computer, recorded in the step; the test that checks every `HOOK_FILES` value ships in the wheel passes; the five gates in section 9 pass.
+- **Produces:** one packaged guard hook, a second entry in `HOOK_FILES` reached with `tripwire hook path --kind guard` (the default kind stays the advisory hook), force-included in the wheel; it calls the decision core and, in enforce mode, returns the host's deny with the text: denied by rule, do not retry through another tool, park this item with reason `guard_denied`, continue with other work. The deny names Step 10's decision id so a later Skill Mesh stop can link to it when that id is carried. For the Advisor seat's three ask rules, it requests the proven operator-only prompt or returns deny; no model-supplied approval token passes. Matchers are limited to the tool paths Step 7 proved for the corresponding outcome. An internal error allows and logs for ordinary guards; the Advisor seat's unresolved operator-relay, exact-listed secret-read or ask target is refused on a covered path rather than silently allowed.
+- **Done when:** a test feeds each host's recorded payloads through the hook and gets the host's deny shape for a denied call, the proven operator prompt for an Advisor ask, and no output for an allowed call; the same deletion is denied in every form (shell command, patch, file-edit call) that Step 7 marked "seen and deny honoured" for that host, and the forms it did not are listed as not covered; an Advisor ask with no proven prompt is refused; killing the decision core mid-call results in allow plus a logged error for ordinary rules, with the Advisor exception from section 6 tested on covered paths; the advisory hook's behaviour and its existing tests are unchanged; the whole hook, start to finish, takes at most 500 ms at the 95th percentile over 100 runs on the build computer, recorded in the step; the test that checks every `HOOK_FILES` value ships in the wheel passes; the five gates in section 9 pass.
 - **Depends on:** 9, 10
 
 ### Step 12: The texts say what tripwire now does
@@ -551,7 +588,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** none
 - **Files:** none
-- **Produces:** the guard log from at least two working days of real lanes on computer 1. It starts when Skill Mesh v3.1.1 (Skill Mesh plan Steps 17 and 18) has installed the guard hook on computer 1, with every rule in `watch`. Review records keep the decision ids and separate watched would-deny, enforced deny and internal error outcomes.
+- **Produces:** the guard log from at least two working days of real lanes on computer 1. It starts when Skill Mesh v3.1.1 (Skill Mesh plan Steps 17 and 18) has installed the guard hook on computer 1, with every rule, including all seven Advisor seat rules, in `watch`. Review records keep decision ids and separate watched would-deny, watched would-ask, enforced deny, operator ask and internal error outcomes. Watch mode never claims the Advisor is blocked.
 - **Done when:** two working days have passed and `tripwire guard log` shows at least 200 judged calls; its output is saved.
 - **Depends on:** 18
 
@@ -562,7 +599,7 @@ passes on both hosts and the uncovered paths are written down.
 - **Issue:** #
 - **Flags:** none
 - **Files:** none
-- **Produces:** per rule: enforce on computer 1, or stay in watch with the false-alarm shapes listed as work for a follow-up step.
+- **Produces:** before any rule is enforced, a local HTML report and Passing Note to the Advisor listing, separately for each rule, every watched call it would have blocked or asked about during the two working days, with safe decision ids, times and redacted target classes; uncovered routes and false alarms are named. Only after that report has been sent may the operator decide per rule: enforce on computer 1, or stay in watch with false-alarm shapes listed for a follow-up. The Advisor seat is reviewed separately; any uncovered route stays explicitly unprotected, and a requested ask with no proven operator-only prompt becomes refuse rather than an automatic allow.
 - **Done when:** every would-deny line has been sorted as correct or false alarm by decision id; rules with zero false alarms are set to `enforce` on computer 1 with `tripwire guard mode`; the decision is recorded in the step's issue. A timeline link to a Skill Mesh stop is made only when the run carried that exact decision id.
 - **Depends on:** 14
 
@@ -615,7 +652,7 @@ passes on both hosts and the uncovered paths are written down.
 
 | ID | P/D | choice | status |
 |---|---|---|---|
-| P1 | P | Every decision is allowed or denied; never ask | stands |
+| P1 | P | Every decision is allowed or denied; never ask | stands for ordinary lanes; Advisor exception P17 |
 | P2 | P | tripwire owns the deny guards | stands |
 | P3 | P | Watch-only first; enforce per rule after review | stands |
 | P4 | P | After a deny the agent is told: do not retry by another tool; park the item; continue | stands |
@@ -636,3 +673,7 @@ passes on both hosts and the uncovered paths are written down.
 | P14 | P | Step 6 ships register and unregister scripts; the probe acts only inside its Temp folder (redline R6) | stands |
 | P15 | P | The whole hook must take at most 500 ms at the 95th percentile (redline R8) | stands |
 | P16 | P | Watching is done after two working days and 200 judged calls on computer 1; computer 2 is a later wave (redline R9) | stands |
+| P17 | P | Advisor seat: refuse operator-word relays, only Fable-capable sub-agent/model calls, Unity/game/image calls, and direct reads of exact-listed sign-in/secret paths; ask for writes outside documentation/brief/memory/Temp roots, commit/push and deletion outside Temp, or refuse if an operator-only prompt cannot be proven. Explicitly named Opus, Sonnet and Haiku sub-agents and ordinary tool sign-in use remain allowed | new, operator 2026-12-03; amended by operator the same day; watch mode first |
+| P18 | P | Advisor seat is bound to one exact window; its seven rules start in watch mode and are not called enforced on any path Step 7 did not prove | new, operator 2026-12-03 |
+| P19 | P | The Advisor cannot grant its own approval through a model-visible code or record; Passing Notes must independently reject Advisor-origin operator relays | derived enforcement requirement for P17, pending Step 7 and Passing Notes plan linkage |
+| P20 | P | After two watch days, send the Advisor an HTML list of what each rule would have blocked or asked about before any rule switches to enforce | new, operator 2026-12-03 |
