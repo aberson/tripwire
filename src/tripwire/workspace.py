@@ -5,7 +5,7 @@ subcommands (``rev-parse``, ``branch``, ``rev-list``, ``log``, ``worktree
 list``, ``diff --cached``, ``for-each-ref``, ``symbolic-ref``) and filesystem
 reads only. Nothing mutates the target repository or working tree.
 
-Target-root resolution and the coding-root marker walk follow ``plans/plan.md``
+Target-root resolution and the coding-root marker walk follow ``docs/plans/master_plan.md``
 section 6:
 
 * The default target is the enclosing git root of the cwd; ``--root`` overrides

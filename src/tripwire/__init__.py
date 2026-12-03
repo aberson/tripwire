@@ -2,7 +2,7 @@
 
 Public surface is the report contract in :mod:`tripwire.models` plus the CLI
 entry point in :mod:`tripwire.cli`. Rule/workspace/command logic lands in later
-build steps (see ``plans/plan.md`` section 7).
+build steps (see ``docs/plans/master_plan.md`` section 7).
 """
 
 from __future__ import annotations

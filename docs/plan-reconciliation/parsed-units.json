@@ -1,0 +1,297 @@
+{
+  "project": "tripwire",
+  "plan_path": "docs/plans/master_plan.md",
+  "plan_sha256": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+  "notices": [],
+  "diagnostic": null,
+  "units": [
+    {
+      "work_id": "work_581007c2ddb43a92eac00ce0d67f3af1127151b64aa09bcdd491720be1c6262f",
+      "project_slug": "tripwire",
+      "source_refs": [
+        {
+          "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+          "locator": "tripwire/docs/plans/master_plan.md",
+          "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+          "observed_at": "2026-10-14T17:53:49.795958Z",
+          "line_start": 138,
+          "line_end": 147,
+          "excerpt": "### Step 1: Scaffold the project and report contract\n- **Problem:** Create the uv package, CLI shell, canonical typed finding/report shapes, and quality gates.\n- **Type:** code\n- **Issue:** #1\n- **Flags:** --reviewers code --isolation worktree\n- **Produces:** project scaffold, `models.py`, CLI entry point, baseline tests\n- **Done when:** `uv sync --extra dev`, pytest, Ruff, and mypy strict pass\n- **Depends on:** none\n- **Status:** DONE (2026-07-27)\n"
+        }
+      ],
+      "title": "Scaffold the project and report contract",
+      "summary": "### Step 1: Scaffold the project and report contract\n- **Problem:** Create the uv package, CLI shell, canonical typed finding/report shapes, and quality gates.\n- **Type:** code\n- **Issue:** #1\n- **Flags:** --reviewers code --isolation worktree\n- **Produces:** project scaffold, `models.py`, CLI entry point, baseline tests\n- **Done when:** `uv sync --extra dev`, pytest, Ruff, and mypy strict pass\n- **Depends on:** none\n- **Status:** DONE (2026-07-27)\n",
+      "acceptance": "`uv sync --extra dev`, pytest, Ruff, and mypy strict pass",
+      "kind": "task",
+      "status": "done",
+      "status_basis": "declared",
+      "parent_id": null,
+      "aliases": [],
+      "dependencies": [],
+      "unresolved_dependencies": [
+        "none"
+      ],
+      "write_paths": null,
+      "shared_resources": [],
+      "approvals": [],
+      "goal_links": [],
+      "estimate": null,
+      "unit_type": "code",
+      "flags": "--reviewers code --isolation worktree",
+      "phase_key": null,
+      "rollup": null,
+      "source_digest": "8fd7a402c25a1a2b1def10fddf4724528ec5a786a41741344c78e0b7dc2aec08",
+      "heading": "### Step 1: Scaffold the project and report contract"
+    },
+    {
+      "work_id": "work_fba603f5380d3f863d76267b3f53c043ac62494d8dabb7adc03869930ab42282",
+      "project_slug": "tripwire",
+      "source_refs": [
+        {
+          "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+          "locator": "tripwire/docs/plans/master_plan.md",
+          "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+          "observed_at": "2026-10-14T17:53:49.795958Z",
+          "line_start": 148,
+          "line_end": 157,
+          "excerpt": "### Step 2: Build the rule registry and workspace preflight\n- **Problem:** Implement the workspace-evaluator rules from the §6 V1 rule inventory: evidence-backed read-only checks for cwd, git root, branch/worktree, staged scope, and concurrent state files.\n- **Type:** code\n- **Issue:** #2\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `rules.py`, `workspace.py`, `tripwire check` (default target = enclosing git root of cwd, `--root <path>` override per §6 target-root resolution), JSON/text reports\n- **Done when:** every frozen bad fixture emits its expected stable rule ID in the §6 `TW-<AREA>-<NNN>@v<M>` format; clean fixtures stay clean; baseline check completes in under 10 seconds\n- **Depends on:** 1\n- **Status:** DONE (2026-07-27)\n"
+        }
+      ],
+      "title": "Build the rule registry and workspace preflight",
+      "summary": "### Step 2: Build the rule registry and workspace preflight\n- **Problem:** Implement the workspace-evaluator rules from the §6 V1 rule inventory: evidence-backed read-only checks for cwd, git root, branch/worktree, staged scope, and concurrent state files.\n- **Type:** code\n- **Issue:** #2\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `rules.py`, `workspace.py`, `tripwire check` (default target = enclosing git root of cwd, `--root <path>` override per §6 target-root resolution), JSON/text reports\n- **Done when:** every frozen bad fixture emits its expected stable rule ID in the §6 `TW-<AREA>-<NNN>@v<M>` format; clean fixtures stay clean; baseline check completes in under 10 seconds\n- **Depends on:** 1\n- **Status:** DONE (2026-07-27)\n",
+      "acceptance": "every frozen bad fixture emits its expected stable rule ID in the §6 `TW-<AREA>-<NNN>@v<M>` format; clean fixtures stay clean; baseline check completes in under 10 seconds",
+      "kind": "task",
+      "status": "done",
+      "status_basis": "declared",
+      "parent_id": null,
+      "aliases": [],
+      "dependencies": [
+        {
+          "before": "work_581007c2ddb43a92eac00ce0d67f3af1127151b64aa09bcdd491720be1c6262f",
+          "after": "work_fba603f5380d3f863d76267b3f53c043ac62494d8dabb7adc03869930ab42282",
+          "basis": "observed",
+          "evidence": [
+            {
+              "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+              "locator": "tripwire/docs/plans/master_plan.md",
+              "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+              "observed_at": "2026-10-14T17:53:49.795958Z",
+              "line_start": 148,
+              "line_end": 157,
+              "excerpt": "### Step 2: Build the rule registry and workspace preflight\n- **Problem:** Implement the workspace-evaluator rules from the §6 V1 rule inventory: evidence-backed read-only checks for cwd, git root, branch/worktree, staged scope, and concurrent state files.\n- **Type:** code\n- **Issue:** #2\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `rules.py`, `workspace.py`, `tripwire check` (default target = enclosing git root of cwd, `--root <path>` override per §6 target-root resolution), JSON/text reports\n- **Done when:** every frozen bad fixture emits its expected stable rule ID in the §6 `TW-<AREA>-<NNN>@v<M>` format; clean fixtures stay clean; baseline check completes in under 10 seconds\n- **Depends on:** 1\n- **Status:** DONE (2026-07-27)\n"
+            }
+          ],
+          "reason": "1"
+        }
+      ],
+      "unresolved_dependencies": [],
+      "write_paths": null,
+      "shared_resources": [],
+      "approvals": [],
+      "goal_links": [],
+      "estimate": null,
+      "unit_type": "code",
+      "flags": "--reviewers deep --isolation worktree",
+      "phase_key": null,
+      "rollup": null,
+      "source_digest": "0c24f7bd6087ac9815ac62c16caf3ee37e5f4dca6297961ef662343e5fc68ab5",
+      "heading": "### Step 2: Build the rule registry and workspace preflight"
+    },
+    {
+      "work_id": "work_3063d3ec700a345ec1d400eec644704d1802186ce07ab0e870b6908fd30f215a",
+      "project_slug": "tripwire",
+      "source_refs": [
+        {
+          "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+          "locator": "tripwire/docs/plans/master_plan.md",
+          "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+          "observed_at": "2026-10-14T17:53:49.795958Z",
+          "line_start": 158,
+          "line_end": 167,
+          "excerpt": "### Step 3: Fold in command-risk explanation\n- **Problem:** Implement `tripwire command explain -- <command>` for the command-evaluator rules in the §6 V1 rule inventory — every row whose Evaluator column includes `command` (rules 2, 7, 8, 9, 10); the table is the sole rule list. This step extends the shared `rules.py` registry that Step 2 produces rather than creating a second one.\n- **Type:** code\n- **Issue:** #3\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `command.py`, command findings, safer-form suggestions where deterministic\n- **Done when:** risky fixtures match expected IDs, scoped equivalents avoid the same high-risk finding, and ambiguous commands return unknown/warn rather than pass\n- **Depends on:** 1, 2\n- **Status:** DONE (2026-07-27)\n"
+        }
+      ],
+      "title": "Fold in command-risk explanation",
+      "summary": "### Step 3: Fold in command-risk explanation\n- **Problem:** Implement `tripwire command explain -- <command>` for the command-evaluator rules in the §6 V1 rule inventory — every row whose Evaluator column includes `command` (rules 2, 7, 8, 9, 10); the table is the sole rule list. This step extends the shared `rules.py` registry that Step 2 produces rather than creating a second one.\n- **Type:** code\n- **Issue:** #3\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `command.py`, command findings, safer-form suggestions where deterministic\n- **Done when:** risky fixtures match expected IDs, scoped equivalents avoid the same high-risk finding, and ambiguous commands return unknown/warn rather than pass\n- **Depends on:** 1, 2\n- **Status:** DONE (2026-07-27)\n",
+      "acceptance": "risky fixtures match expected IDs, scoped equivalents avoid the same high-risk finding, and ambiguous commands return unknown/warn rather than pass",
+      "kind": "task",
+      "status": "done",
+      "status_basis": "declared",
+      "parent_id": null,
+      "aliases": [],
+      "dependencies": [
+        {
+          "before": "work_581007c2ddb43a92eac00ce0d67f3af1127151b64aa09bcdd491720be1c6262f",
+          "after": "work_3063d3ec700a345ec1d400eec644704d1802186ce07ab0e870b6908fd30f215a",
+          "basis": "observed",
+          "evidence": [
+            {
+              "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+              "locator": "tripwire/docs/plans/master_plan.md",
+              "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+              "observed_at": "2026-10-14T17:53:49.795958Z",
+              "line_start": 158,
+              "line_end": 167,
+              "excerpt": "### Step 3: Fold in command-risk explanation\n- **Problem:** Implement `tripwire command explain -- <command>` for the command-evaluator rules in the §6 V1 rule inventory — every row whose Evaluator column includes `command` (rules 2, 7, 8, 9, 10); the table is the sole rule list. This step extends the shared `rules.py` registry that Step 2 produces rather than creating a second one.\n- **Type:** code\n- **Issue:** #3\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `command.py`, command findings, safer-form suggestions where deterministic\n- **Done when:** risky fixtures match expected IDs, scoped equivalents avoid the same high-risk finding, and ambiguous commands return unknown/warn rather than pass\n- **Depends on:** 1, 2\n- **Status:** DONE (2026-07-27)\n"
+            }
+          ],
+          "reason": "1"
+        },
+        {
+          "before": "work_fba603f5380d3f863d76267b3f53c043ac62494d8dabb7adc03869930ab42282",
+          "after": "work_3063d3ec700a345ec1d400eec644704d1802186ce07ab0e870b6908fd30f215a",
+          "basis": "observed",
+          "evidence": [
+            {
+              "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+              "locator": "tripwire/docs/plans/master_plan.md",
+              "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+              "observed_at": "2026-10-14T17:53:49.795958Z",
+              "line_start": 158,
+              "line_end": 167,
+              "excerpt": "### Step 3: Fold in command-risk explanation\n- **Problem:** Implement `tripwire command explain -- <command>` for the command-evaluator rules in the §6 V1 rule inventory — every row whose Evaluator column includes `command` (rules 2, 7, 8, 9, 10); the table is the sole rule list. This step extends the shared `rules.py` registry that Step 2 produces rather than creating a second one.\n- **Type:** code\n- **Issue:** #3\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** `command.py`, command findings, safer-form suggestions where deterministic\n- **Done when:** risky fixtures match expected IDs, scoped equivalents avoid the same high-risk finding, and ambiguous commands return unknown/warn rather than pass\n- **Depends on:** 1, 2\n- **Status:** DONE (2026-07-27)\n"
+            }
+          ],
+          "reason": "2"
+        }
+      ],
+      "unresolved_dependencies": [],
+      "write_paths": null,
+      "shared_resources": [],
+      "approvals": [],
+      "goal_links": [],
+      "estimate": null,
+      "unit_type": "code",
+      "flags": "--reviewers deep --isolation worktree",
+      "phase_key": null,
+      "rollup": null,
+      "source_digest": "b4ac7e14b17c090ba03fce1118628f7228ebf16a7178f7b4c0e77b2c98349029",
+      "heading": "### Step 3: Fold in command-risk explanation"
+    },
+    {
+      "work_id": "work_2602ada666e3c44ad200b5ca08705f14a524ed3f67c1261cfcf5465f832f2d53",
+      "project_slug": "tripwire",
+      "source_refs": [
+        {
+          "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+          "locator": "tripwire/docs/plans/master_plan.md",
+          "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+          "observed_at": "2026-10-14T17:53:49.795958Z",
+          "line_start": 168,
+          "line_end": 177,
+          "excerpt": "### Step 4: Harden Windows parsing and report behavior\n- **Problem:** Cover quoting, PowerShell 5.1 syntax, executable aliases, path casing, separators, malformed input, and deterministic JSON ordering.\n- **Type:** code\n- **Issue:** #4\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** expanded fixture pack and error-path tests\n- **Done when:** reports are deterministic; malformed input exits 2; suggested PowerShell commands parse in the supported shell subset\n- **Depends on:** 2, 3\n- **Status:** DONE (2026-07-27)\n"
+        }
+      ],
+      "title": "Harden Windows parsing and report behavior",
+      "summary": "### Step 4: Harden Windows parsing and report behavior\n- **Problem:** Cover quoting, PowerShell 5.1 syntax, executable aliases, path casing, separators, malformed input, and deterministic JSON ordering.\n- **Type:** code\n- **Issue:** #4\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** expanded fixture pack and error-path tests\n- **Done when:** reports are deterministic; malformed input exits 2; suggested PowerShell commands parse in the supported shell subset\n- **Depends on:** 2, 3\n- **Status:** DONE (2026-07-27)\n",
+      "acceptance": "reports are deterministic; malformed input exits 2; suggested PowerShell commands parse in the supported shell subset",
+      "kind": "task",
+      "status": "done",
+      "status_basis": "declared",
+      "parent_id": null,
+      "aliases": [],
+      "dependencies": [
+        {
+          "before": "work_fba603f5380d3f863d76267b3f53c043ac62494d8dabb7adc03869930ab42282",
+          "after": "work_2602ada666e3c44ad200b5ca08705f14a524ed3f67c1261cfcf5465f832f2d53",
+          "basis": "observed",
+          "evidence": [
+            {
+              "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+              "locator": "tripwire/docs/plans/master_plan.md",
+              "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+              "observed_at": "2026-10-14T17:53:49.795958Z",
+              "line_start": 168,
+              "line_end": 177,
+              "excerpt": "### Step 4: Harden Windows parsing and report behavior\n- **Problem:** Cover quoting, PowerShell 5.1 syntax, executable aliases, path casing, separators, malformed input, and deterministic JSON ordering.\n- **Type:** code\n- **Issue:** #4\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** expanded fixture pack and error-path tests\n- **Done when:** reports are deterministic; malformed input exits 2; suggested PowerShell commands parse in the supported shell subset\n- **Depends on:** 2, 3\n- **Status:** DONE (2026-07-27)\n"
+            }
+          ],
+          "reason": "2"
+        },
+        {
+          "before": "work_3063d3ec700a345ec1d400eec644704d1802186ce07ab0e870b6908fd30f215a",
+          "after": "work_2602ada666e3c44ad200b5ca08705f14a524ed3f67c1261cfcf5465f832f2d53",
+          "basis": "observed",
+          "evidence": [
+            {
+              "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+              "locator": "tripwire/docs/plans/master_plan.md",
+              "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+              "observed_at": "2026-10-14T17:53:49.795958Z",
+              "line_start": 168,
+              "line_end": 177,
+              "excerpt": "### Step 4: Harden Windows parsing and report behavior\n- **Problem:** Cover quoting, PowerShell 5.1 syntax, executable aliases, path casing, separators, malformed input, and deterministic JSON ordering.\n- **Type:** code\n- **Issue:** #4\n- **Flags:** --reviewers deep --isolation worktree\n- **Produces:** expanded fixture pack and error-path tests\n- **Done when:** reports are deterministic; malformed input exits 2; suggested PowerShell commands parse in the supported shell subset\n- **Depends on:** 2, 3\n- **Status:** DONE (2026-07-27)\n"
+            }
+          ],
+          "reason": "3"
+        }
+      ],
+      "unresolved_dependencies": [],
+      "write_paths": null,
+      "shared_resources": [],
+      "approvals": [],
+      "goal_links": [],
+      "estimate": null,
+      "unit_type": "code",
+      "flags": "--reviewers deep --isolation worktree",
+      "phase_key": null,
+      "rollup": null,
+      "source_digest": "6528016c03efa985a273656e62c6c693717ccdccc37d66096556470415f01c8c",
+      "heading": "### Step 4: Harden Windows parsing and report behavior"
+    },
+    {
+      "work_id": "work_b706b3570e84e27cecf9ad0f40aa95a47ce575ded68a39d3520ceb33938f8f0c",
+      "project_slug": "tripwire",
+      "source_refs": [
+        {
+          "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+          "locator": "tripwire/docs/plans/master_plan.md",
+          "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+          "observed_at": "2026-10-14T17:53:49.795958Z",
+          "line_start": 178,
+          "line_end": 228,
+          "excerpt": "### Step 5: Validate the CLI against real workspace cases\n- **Problem:** Run the production CLI read-only against the dev workspace and a disposable fixture repository, recording false positives and runtime without changing either target.\n- **Type:** code\n- **Issue:** #5\n- **Flags:** --reviewers code --isolation worktree\n- **Produces:** `docs/findings/v1-validation.md`\n- **Done when:** all seeded failures are found, clean-case nuisance rate is below 5%, runtime is under 10 seconds, and every finding has evidence and provenance\n- **Depends on:** 4\n- **Status:** DONE (2026-07-27)\n\n## 8. Risks and Open Questions\n\n| Item | Risk | Mitigation |\n|---|---|---|\n| False assurance | Unmatched commands appear safe | Use unknown, never an approval verdict |\n| Alert fatigue | Users ignore noisy findings | Evidence-backed admission and fixture calibration |\n| Policy drift | Rules diverge from workspace guidance | Store source provenance and test stable IDs |\n| Parser ambition | Project grows into a shell parser | Support only documented high-confidence patterns |\n\n## 9. Testing Strategy\n\nUse unit tests for each rule and tokenizer branch, table-driven safe/risky/ambiguous fixtures,\ntemporary git repositories for worktree state, and subprocess tests for CLI exit codes and JSON.\nThe final validation step runs the real one-shot CLI; the autonomous-behavior trigger does not fire.\n\n## Appendix: Decision Inventory\n\n| ID | P/D | Choice | Status |\n|---|---|---|---|\n| P1 | P | Treat Tripwire as a standalone utility project and fold Tripwire Command into it | accepted |\n| D1 | D | Use Python 3.12+, uv, argparse, pytest, Ruff, and mypy strict | accepted |\n| D2 | D | Keep v1 one-shot, local-only, read-only, and service-free | accepted |\n| D3 | D | Initialize a separate nested GitHub repository before build | accepted |\n\n## 10. Build and Run Contract\n\nBootstrap with Python 3.12+ and `uv sync --extra dev`. Quality gates are `uv run pytest -q`,\n`uv run ruff check .`, and `uv run mypy --strict src"
+        }
+      ],
+      "title": "Validate the CLI against real workspace cases",
+      "summary": "### Step 5: Validate the CLI against real workspace cases\n- **Problem:** Run the production CLI read-only against the dev workspace and a disposable fixture repository, recording false positives and runtime without changing either target.\n- **Type:** code\n- **Issue:** #5\n- **Flags:** --reviewers code --isolation worktree\n- **Produces:** `docs/findings/v1-validation.md`\n- **Done when:** all seeded failures are found, clean-case nuisance rate is below 5%, runtime is under 10 seconds, and every finding has evidence and provenance\n- **Depends on:** 4\n- **Status:** DONE (2026-07-27)\n\n## 8. Risks and Open Questions\n\n| Item | Risk | Mitigation |\n|---|---|---|\n| False assurance | Unmatched commands appear safe | Use unknown, never an approval verdict |\n| Alert fatigue | Users ignore noisy findings | Evidence-backed admission and fixture calibration |\n| Policy drift | Rules diverge from workspace guidance | Store source provenance and test stable IDs |\n| Parser ambition | Project grows into a shell parser | Support only documented high-confidence patterns |\n\n## 9. Testing Strategy\n\nUse unit tests for each rule and tokenizer branch, table-driven safe/risky/ambiguous fixtures,\ntemporary git repositories for worktree state, and subprocess tests for CLI exit codes and JSON.\nThe final validation step runs the real one-shot CLI; the autonomous-behavior trigger does not fire.\n\n## Appendix: Decision Inventory\n\n| ID | P/D | Choice | Status |\n|---|---|---|---|\n| P1 | P | Treat Tripwire as a standalone utility project and fold Tripwire Command into it | accepted |\n| D1 | D | Use Python 3.12+, uv, argparse, pytest, Ruff, and mypy strict | accepted |\n| D2 | D | Keep v1 one-shot, local-only, read-only, and service-free | accepted |\n| D3 | D | Initialize a separate nested GitHub repository before build | accepted |\n\n## 10. Build and Run Contract\n\nBootstrap with Python 3.12+ and `uv sync --extra dev`. Quality gates are `uv run pytest -q`,\n`uv run ruff check .`, and `uv run mypy --strict src",
+      "acceptance": "all seeded failures are found, clean-case nuisance rate is below 5%, runtime is under 10 seconds, and every finding has evidence and provenance",
+      "kind": "task",
+      "status": "done",
+      "status_basis": "declared",
+      "parent_id": null,
+      "aliases": [],
+      "dependencies": [
+        {
+          "before": "work_2602ada666e3c44ad200b5ca08705f14a524ed3f67c1261cfcf5465f832f2d53",
+          "after": "work_b706b3570e84e27cecf9ad0f40aa95a47ce575ded68a39d3520ceb33938f8f0c",
+          "basis": "observed",
+          "evidence": [
+            {
+              "source_id": "src_cd0c33e3fc9efe39d938aee728d9ac022976bbb9bc6980199868ec7cc599cdbe",
+              "locator": "tripwire/docs/plans/master_plan.md",
+              "digest": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+              "observed_at": "2026-10-14T17:53:49.795958Z",
+              "line_start": 178,
+              "line_end": 228,
+              "excerpt": "### Step 5: Validate the CLI against real workspace cases\n- **Problem:** Run the production CLI read-only against the dev workspace and a disposable fixture repository, recording false positives and runtime without changing either target.\n- **Type:** code\n- **Issue:** #5\n- **Flags:** --reviewers code --isolation worktree\n- **Produces:** `docs/findings/v1-validation.md`\n- **Done when:** all seeded failures are found, clean-case nuisance rate is below 5%, runtime is under 10 seconds, and every finding has evidence and provenance\n- **Depends on:** 4\n- **Status:** DONE (2026-07-27)\n\n## 8. Risks and Open Questions\n\n| Item | Risk | Mitigation |\n|---|---|---|\n| False assurance | Unmatched commands appear safe | Use unknown, never an approval verdict |\n| Alert fatigue | Users ignore noisy findings | Evidence-backed admission and fixture calibration |\n| Policy drift | Rules diverge from workspace guidance | Store source provenance and test stable IDs |\n| Parser ambition | Project grows into a shell parser | Support only documented high-confidence patterns |\n\n## 9. Testing Strategy\n\nUse unit tests for each rule and tokenizer branch, table-driven safe/risky/ambiguous fixtures,\ntemporary git repositories for worktree state, and subprocess tests for CLI exit codes and JSON.\nThe final validation step runs the real one-shot CLI; the autonomous-behavior trigger does not fire.\n\n## Appendix: Decision Inventory\n\n| ID | P/D | Choice | Status |\n|---|---|---|---|\n| P1 | P | Treat Tripwire as a standalone utility project and fold Tripwire Command into it | accepted |\n| D1 | D | Use Python 3.12+, uv, argparse, pytest, Ruff, and mypy strict | accepted |\n| D2 | D | Keep v1 one-shot, local-only, read-only, and service-free | accepted |\n| D3 | D | Initialize a separate nested GitHub repository before build | accepted |\n\n## 10. Build and Run Contract\n\nBootstrap with Python 3.12+ and `uv sync --extra dev`. Quality gates are `uv run pytest -q`,\n`uv run ruff check .`, and `uv run mypy --strict src"
+            }
+          ],
+          "reason": "4"
+        }
+      ],
+      "unresolved_dependencies": [],
+      "write_paths": null,
+      "shared_resources": [],
+      "approvals": [],
+      "goal_links": [],
+      "estimate": null,
+      "unit_type": "code",
+      "flags": "--reviewers code --isolation worktree",
+      "phase_key": null,
+      "rollup": null,
+      "source_digest": "65c2fdebd3214159e0ae1342ab53c014ce14f82f24d5a0e86a7cbe2a17b501c4",
+      "heading": "### Step 5: Validate the CLI against real workspace cases"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Exposes three subcommands and a version flag:
 * ``tripwire --version`` -- the install health check
 
 ``check`` is wired to the read-only workspace probes as of build step 2: it
-resolves the target root per ``plans/plan.md`` section 6 (enclosing git root of
+resolves the target root per ``docs/plans/master_plan.md`` section 6 (enclosing git root of
 cwd, or ``--root``; no enclosing repository is invalid input -> exit 2), runs
 the workspace probes for rules 1-6, and renders a text or ``--json`` report.
 ``command explain`` is wired to the command classifier as of build step 3: it
@@ -138,7 +138,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _handle_check(args: argparse.Namespace) -> int:
     """``check`` handler: resolve the target root, run workspace probes, report.
 
-    Target-root resolution follows ``plans/plan.md`` section 6: the enclosing
+    Target-root resolution follows ``docs/plans/master_plan.md`` section 6: the enclosing
     git root of ``--root`` (or the cwd) is probed; no enclosing repository is
     invalid input and returns exit 2, never a heuristic fallback.
     """

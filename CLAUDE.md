@@ -3,7 +3,7 @@
 Local-first preflight utility: turns known workspace failure modes into fast, evidence-bearing
 checks. `tripwire check` probes repository/session state; `tripwire command explain -- <cmd>`
 classifies proposed command text. One-shot, read-only, no daemon/server. Authoritative shapes and
-the v1 rule inventory live in [`plans/plan.md`](plans/plan.md) (§5, §6, §10).
+the v1 rule inventory live in [`docs/plans/master_plan.md`](docs/plans/master_plan.md) (§5, §6, §10).
 
 ## Stack
 
@@ -41,7 +41,7 @@ Shell: PowerShell (primary) on Windows; commands are shell-agnostic via uv.
 - `tests/` — baseline model + CLI-surface tests
 - `tests/fixtures/` — frozen good / bad / ambiguous cases (Steps 2-4)
 
-## Contract (authoritative shapes in plans/plan.md §5, §6)
+## Contract (authoritative shapes in docs/plans/master_plan.md §5, §6)
 
 - Rule IDs: `TW-<AREA>-<NNN>@v<M>`, AREA in {GIT, WTR, SES, CMD, SHL, SEC}; defined once in `rules.py`.
 - Severity: `warn` | `fail` | `unknown` (tripwire-local vocabulary, deliberate per-tool choice).
@@ -53,7 +53,7 @@ Shell: PowerShell (primary) on Windows; commands are shell-agnostic via uv.
 
 ## Status
 
-Steps 1-5 are marked DONE in [`plans/plan.md`](plans/plan.md) §7. The CLI runs workspace
+Steps 1-5 are marked DONE in [`docs/plans/master_plan.md`](docs/plans/master_plan.md) §7. The CLI runs workspace
 probes and command classification; historical v1 validation is recorded in
 [`docs/findings/v1-validation.md`](docs/findings/v1-validation.md).
 
@@ -63,7 +63,7 @@ probes and command classification; historical v1 validation is recorded in
   findings, not absence of advisory findings; retain explicit `unknown`/incomplete results.
 - Everything beyond the pinned §5 finding/report fields is builder-decided; do not add fields to the
   pinned shapes without a plan change. The 0.1.2 `command explain` fields (`shell`, `unwrapped`,
-  `inner_command`) are additive, optional, and recorded in plans/plan.md §5.
+  `inner_command`) are additive, optional, and recorded in docs/plans/master_plan.md §5.
 - `command explain` unwraps a PowerShell `-Command` wrapper (the Codex CLI shell-call shape) and
   classifies the inner text; an ambiguous shape is classified as given. See README "Command
   classification".

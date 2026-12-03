@@ -1,6 +1,6 @@
 # Tripwire v1 Validation Report
 
-**Step 5 (plan `plans/plan.md`, Issue #5).** Read-only validation of the production
+**Step 5 (plan `docs/plans/master_plan.md`, Issue #5).** Read-only validation of the production
 `tripwire` CLI against seeded-failure fixtures, a clean fixture, a safe-command
 corpus, and the live dev workspace. No production behaviour was changed and no
 target was modified.
