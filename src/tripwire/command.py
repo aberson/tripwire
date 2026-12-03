@@ -1,6 +1,6 @@
 """Conservative command tokenizer + classifier for the command-evaluator rules.
 
-Implements the command-surface evaluation for the ``plans/plan.md`` section 6
+Implements the command-surface evaluation for the ``docs/plans/master_plan.md`` section 6
 V1 rules whose Evaluator column includes ``command``:
 
 * rule 2  -- ``TW-GIT-001`` broad staging / bare ``git stash``   (warn)

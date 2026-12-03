@@ -1,6 +1,6 @@
 """Canonical rule registry -- the single source of truth for tripwire rules.
 
-Per ``plans/plan.md`` section 6 ("One rule owner"), every workspace check and
+Per ``docs/plans/master_plan.md`` section 6 ("One rule owner"), every workspace check and
 command explanation shares one registry entry that owns the rule's stable id,
 severity, human message, provenance, and which evaluator surfaces it. A rule may
 expose one or both evaluators without duplicating policy text.
@@ -26,7 +26,7 @@ from dataclasses import dataclass
 
 from tripwire.models import Evaluator, Finding, Severity
 
-#: Stable rule-id grammar from ``plans/plan.md`` section 6. Validated at import
+#: Stable rule-id grammar from ``docs/plans/master_plan.md`` section 6. Validated at import
 #: so a malformed or off-enum id fails loudly rather than shipping in a report.
 _RULE_ID_RE = re.compile(r"^TW-(?:GIT|WTR|SES|CMD|SHL|SEC)-\d{3}@v\d+$")
 
@@ -76,7 +76,7 @@ class Rule:
         )
 
 
-# --- V1 rule inventory (plans/plan.md section 6) ----------------------------
+# --- V1 rule inventory (docs/plans/master_plan.md section 6) ----------------------------
 #
 # Rows 1-6 expose the workspace evaluator (build step 2, workspace.py). Row 2
 # also exposes the command evaluator; rows 7-10 are command-only. The command

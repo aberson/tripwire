@@ -72,7 +72,7 @@ src/tripwire/
 tests/fixtures/  frozen good / bad / ambiguous cases
 ```
 
-See [plans/plan.md](plans/plan.md) for the full build plan and the v1 rule inventory.
+See [docs/plans/master_plan.md](docs/plans/master_plan.md) for the full build plan and the v1 rule inventory.
 
 ## Scope
 

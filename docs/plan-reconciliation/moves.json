@@ -1,0 +1,25 @@
+{
+  "project": "tripwire",
+  "pre_status": "",
+  "moves": [
+    {
+      "source": "plans/plan.md",
+      "destination": "docs/completed/plans/plan.md",
+      "sha256": "c60b048c96974ab83db92dfe242ebba6b2109e6c1fe0e35dbd097c60c781af33",
+      "git_status": "",
+      "head": "16f85301c3aca5e1c6c821a3d102459277eb41bf"
+    }
+  ],
+  "affected_references": [
+    "docs/plans/master_plan.md",
+    "CLAUDE.md",
+    "README.md",
+    "docs/findings/v1-validation.md",
+    "src/tripwire/__init__.py",
+    "src/tripwire/cli.py",
+    "src/tripwire/command.py",
+    "src/tripwire/models.py",
+    "src/tripwire/rules.py",
+    "src/tripwire/workspace.py"
+  ]
+}

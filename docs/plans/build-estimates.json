@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "tripwire",
+  "plan_path": "docs/plans/master_plan.md",
+  "plan_sha256": "54056a441c83128ff7a00c5b103518964f7417f0f41615168fba6cbeadbbdb50",
+  "units": "hours",
+  "estimates": [],
+  "excluded": "All DONE steps. No fabricated future work. Wall-clock waiting and calendar availability are unknown, not zero.",
+  "adapter_note": "Step IDs are source IDs; Ambition work_id/source_digest must be resolved by its importer, never invented.",
+  "identity_note": "work_id and source_digest come from Observatory normalization and forecast.fingerprint; raw plan SHA is separate.",
+  "compatibility": "Rows validate as ForecastEstimate. Portable worksheet only: production ForecastConfig is currently restricted to dev-observatory and 100 estimates; no saved forecast was modified.",
+  "assumptions": "Forward remaining effort in hours, including implementation and its checks/review. Operator attention is separate. Elapsed waits, service quotas and hardware availability are not labor. These are model forecasts, not measured history. Held rows remain disabled.",
+  "validated_at": "2026-10-14T17:53:49.803904Z"
+}

@@ -1,6 +1,6 @@
 """Canonical typed report contract for tripwire.
 
-Field shapes are pinned by ``plans/plan.md`` section 5 (New Components); the
+Field shapes are pinned by ``docs/plans/master_plan.md`` section 5 (New Components); the
 severity/evaluator vocabularies, the rule-id format, and the exit-code contract
 are pinned by section 6 (Design Decisions). Everything here is stdlib-only so
 the runtime package carries no third-party dependency.
@@ -40,7 +40,7 @@ SCHEMA_VERSION = 1
 
 
 class ExitCode(IntEnum):
-    """Process exit codes, pinned by ``plans/plan.md`` section 6.
+    """Process exit codes, pinned by ``docs/plans/master_plan.md`` section 6.
 
     A single value covers exit ``2`` because the plan assigns it two related
     meanings: invalid input (handled at the CLI boundary) and incomplete
